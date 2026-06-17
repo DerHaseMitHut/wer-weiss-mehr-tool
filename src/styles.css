@@ -1,0 +1,1288 @@
+
+:root {
+  --red: #e11d48;
+  --dark: #070914;
+  --panel: rgba(14, 18, 32, .88);
+  --line: rgba(255,255,255,.14);
+  --text: #f8fafc;
+  --muted: rgba(255,255,255,.62);
+  --green: #22c55e;
+  --bad: #ef4444;
+  --gold: #facc15;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--dark);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at top, #2b0b16 0, #070914 35%, #03040a 100%); color: var(--text); }
+button, input, textarea { font: inherit; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.08); color: white; border-radius: 12px; padding: 10px 12px; font-weight: 900; cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: linear-gradient(135deg, var(--red), #7f1d1d); border-color: rgba(255,255,255,.16); }
+button.danger { background: rgba(127,29,29,.5); border-color: rgba(248,113,113,.25); }
+button.big { font-size: 18px; padding: 15px 18px; border-radius: 18px; }
+input, textarea { width: 100%; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: rgba(0,0,0,.25); color: white; padding: 12px 14px; outline: none; }
+textarea { min-height: 110px; resize: vertical; }
+
+.shell { min-height: 100vh; display: grid; place-items: center; padding: 30px; }
+.hero-card, .panel { width: min(950px, 100%); border: 1px solid var(--line); border-radius: 30px; padding: 42px; background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.04)); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.small-card { width: min(520px, 100%); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-weight: 950; text-transform: uppercase; letter-spacing: .12em; }
+h1 { font-size: 54px; margin: 14px 0 8px; line-height: 1; }
+h2 { margin: 0 0 12px; }
+.hero-card p { color: var(--muted); font-size: 20px; }
+.home-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 25px; }
+.join-box { display: flex; gap: 10px; }
+.recent { margin-top: 22px; display: flex; gap: 10px; align-items: center; color: var(--muted); }
+.recent a { color: white; font-weight: 900; text-decoration: none; padding: 7px 10px; background: rgba(255,255,255,.08); border-radius: 999px; }
+
+.admin-page { min-height: 100vh; display: grid; grid-template-columns: 340px 1fr; gap: 18px; padding: 18px; }
+.admin-sidebar { position: sticky; top: 18px; height: calc(100vh - 36px); overflow: auto; display: grid; align-content: start; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 24px; background: rgba(5,7,16,.88); }
+.admin-sidebar h1 { font-size: 30px; margin: 0 0 4px; }
+.code-box { display: flex; justify-content: space-between; align-items: center; background: rgba(225,29,72,.15); border: 1px solid rgba(225,29,72,.3); border-radius: 16px; padding: 12px 14px; font-weight: 950; }
+.code-box b { color: var(--gold); font-size: 28px; letter-spacing: .12em; }
+.copy-hint { color: var(--gold); font-weight: 900; text-align: center; }
+.sidebar-section { display: grid; gap: 10px; margin-top: 10px; }
+.person-editor { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.05); }
+.editor-head { display: flex; justify-content: space-between; align-items: center; font-weight: 950; font-size: 14px; }
+.editor-head span:first-child { display: inline-flex; gap: 6px; align-items: center; }
+.online { color: #86efac; }
+.offline { color: #fca5a5; }
+.image-input { display: flex; align-items: center; gap: 8px; }
+.image-input img { width: 34px; height: 34px; border-radius: 999px; object-fit: cover; border: 2px solid white; }
+
+.host-main { display: grid; grid-template-rows: auto auto; gap: 16px; min-width: 0; }
+.host-preview { width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 24px; border: 1px solid var(--line); background: #03040a; }
+.host-preview .show-layout { width: 1920px; height: 1080px; transform-origin: top left; transform: scale(calc((100vw - 394px) / 1920)); }
+@media (min-width: 1520px) { .host-preview .show-layout { transform: scale(.63); } }
+.host-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.control-card { border: 1px solid var(--line); border-radius: 20px; padding: 14px; background: rgba(10,13,25,.86); display: grid; gap: 10px; align-content: start; }
+.round-list { display: grid; gap: 8px; max-height: 360px; overflow: auto; }
+.round-row { display: grid; gap: 5px; padding: 10px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+.round-row.active { border-color: rgba(250,204,21,.5); }
+.round-row span { color: var(--muted); font-size: 13px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.round-row div { display: flex; gap: 6px; flex-wrap: wrap; }
+.round-row button { padding: 7px 9px; font-size: 12px; }
+.control-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.show-layout { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #050713; color: white; }
+.show-bg { position: absolute; inset: 0; background:
+  radial-gradient(circle at 25% 0%, rgba(225,29,72,.42), transparent 30%),
+  radial-gradient(circle at 82% 10%, rgba(250,204,21,.12), transparent 24%),
+  linear-gradient(135deg, #101425 0%, #060813 50%, #020308 100%); }
+.top-row { position: absolute; left: 32px; right: 32px; top: 28px; height: 285px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.cam-card { display: grid; grid-template-rows: 1fr 58px; gap: 10px; min-width: 0; }
+.cam-frame { min-height: 0; overflow: hidden; border-radius: 22px; border: 2px solid rgba(255,255,255,.16); background: rgba(0,0,0,.35); box-shadow: 0 20px 50px rgba(0,0,0,.42); }
+.cam-frame iframe { width: 100%; height: 100%; border: 0; transform: scale(1.035); transform-origin: center; }
+.cam-placeholder { height: 100%; display: grid; place-items: center; color: rgba(255,255,255,.48); font-weight: 950; }
+.cam-placeholder svg { width: 44px; height: 44px; }
+.nameplate { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: linear-gradient(90deg, rgba(225,29,72,.28), rgba(255,255,255,.07)); font-weight: 950; font-size: 22px; }
+.host .nameplate { grid-template-columns: 36px 1fr 0px; }
+.name-text { text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nameplate b:not(.player-icon b) { padding: 7px 11px; border-radius: 12px; background: rgba(0,0,0,.32); min-width: 74px; text-align: center; }
+.player-icon { width: 42px; height: 42px; border-radius: 999px; display: inline-grid; place-items: center; overflow: hidden; background: #111827; border: 3px solid white; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+.player-icon img { width: 100%; height: 100%; object-fit: cover; }
+.player-icon b { font-size: 18px; font-weight: 950; }
+
+.task-timer-panel { position: absolute; left: 32px; top: 335px; bottom: 34px; width: calc(25% - 36px); display: grid; grid-template-rows: 1fr 300px; gap: 18px; }
+.task-box { border-radius: 26px; border: 2px solid rgba(255,255,255,.14); background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.04)); padding: 26px; box-shadow: inset 0 0 50px rgba(0,0,0,.18), 0 20px 55px rgba(0,0,0,.3); display: grid; align-content: center; gap: 18px; }
+.mini-title { color: var(--gold); font-size: 20px; font-weight: 950; text-transform: uppercase; letter-spacing: .1em; }
+.task-text { font-size: 34px; line-height: 1.15; font-weight: 950; }
+.timer-display { border-radius: 26px; border: 2px solid rgba(255,255,255,.14); background: rgba(0,0,0,.28); display: grid; place-items: center; gap: 10px; padding: 18px; }
+.timer-ring { --progress: 360deg; width: 205px; height: 205px; border-radius: 50%; display: grid; place-items: center; position: relative; background: conic-gradient(var(--gold) var(--progress), rgba(255,255,255,.12) 0); }
+.timer-ring::before { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: #090c18; box-shadow: inset 0 0 30px rgba(0,0,0,.6); }
+.timer-ring svg { position: absolute; top: 23%; z-index: 2; opacity: .8; }
+.timer-ring span { z-index: 2; font-size: 58px; font-weight: 950; letter-spacing: -.05em; margin-top: 28px; }
+.timer-label { color: var(--muted); font-size: 17px; font-weight: 950; text-transform: uppercase; letter-spacing: .08em; }
+.timer-display.urgent .timer-ring { background: conic-gradient(#ef4444 var(--progress), rgba(255,255,255,.12) 0); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { transform: scale(1.035); } }
+
+.answers-area { position: absolute; left: calc(25% + 18px); right: 32px; top: 335px; bottom: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.show-layout.player .answers-area, .show-layout.player-obs .answers-area { left: calc(25% + 18px); grid-template-columns: 1fr; }
+.answer-column { min-width: 0; display: grid; grid-template-rows: 62px 1fr auto auto; gap: 10px; border-radius: 26px; border: 2px solid rgba(255,255,255,.14); background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.035)); padding: 14px; box-shadow: 0 20px 55px rgba(0,0,0,.32); }
+.answer-column.empty { display: grid; place-items: center; color: var(--muted); }
+.column-head { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 10px; border-radius: 18px; background: rgba(0,0,0,.28); }
+.column-head div { min-width: 0; display: grid; gap: 2px; }
+.column-head b { font-size: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.column-head span { color: var(--muted); font-size: 13px; font-weight: 850; }
+.answer-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(15, 1fr); gap: 6px; min-height: 0; }
+.answer-item, .empty-slot { min-height: 0; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,.09); background: rgba(0,0,0,.18); overflow: hidden; }
+.answer-item p { margin: 0; font-size: 18px; line-height: 1.1; font-weight: 850; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.answer-item input { padding: 7px 9px; font-size: 16px; border-radius: 9px; }
+.answer-index, .empty-slot span { color: var(--gold); font-weight: 950; font-size: 16px; }
+.empty-slot em { color: rgba(255,255,255,.22); font-style: normal; }
+.answer-item.correct { background: rgba(34,197,94,.18); border-color: rgba(34,197,94,.45); }
+.answer-item.wrong { background: rgba(239,68,68,.16); border-color: rgba(239,68,68,.42); }
+.icon-btn { width: 32px; height: 32px; padding: 0; border-radius: 9px; }
+.grade-buttons { display: flex; gap: 5px; }
+.grade-buttons button { width: 34px; height: 34px; padding: 0; border-radius: 10px; }
+.grade-buttons .correct.active { background: rgba(34,197,94,.8); }
+.grade-buttons .wrong.active { background: rgba(239,68,68,.8); }
+.status-token { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; }
+.status-token.correct { background: var(--green); }
+.status-token.wrong { background: var(--bad); }
+.entry-box { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
+.entry-box input { font-size: 17px; }
+.score-summary { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: center; padding: 10px; border-radius: 16px; background: rgba(0,0,0,.3); font-weight: 950; }
+.score-summary span, .score-summary strong { display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(255,255,255,.06); border-radius: 12px; padding: 9px; }
+.score-summary input { width: 70px; padding: 6px 8px; text-align: center; font-weight: 950; }
+.score-summary strong { color: var(--gold); }
+
+.player-page { position: fixed; inset: 0; background: #03040a; overflow: auto; }
+.player-page .show-layout { transform-origin: top left; }
+.player-res-fullhd .show-layout { transform: scale(calc(100vw / 1920)); }
+.player-res-4k .show-layout { width: 3840px; height: 2160px; transform: scale(calc(100vw / 3840)); }
+.player-menu-wrap { position: fixed; right: 22px; top: 340px; z-index: 50; }
+.player-settings { width: 46px; height: 46px; border-radius: 999px; background: rgba(0,0,0,.6); }
+.player-popover { position: absolute; right: 0; top: 54px; display: grid; gap: 8px; min-width: 220px; padding: 12px; border-radius: 16px; background: rgba(7,10,22,.96); border: 1px solid var(--line); box-shadow: 0 18px 45px rgba(0,0,0,.42); }
+.player-popover button { justify-content: center; }
+.show-layout.player .answer-item p, .show-layout.player-obs .answer-item p { font-size: 24px; }
+.show-layout.player .answer-item, .show-layout.player-obs .answer-item { padding: 8px 10px; }
+.show-layout.player .column-head b, .show-layout.player-obs .column-head b { font-size: 28px; }
+.show-layout.player .answer-column, .show-layout.player-obs .answer-column { grid-template-rows: 78px 1fr auto auto; }
+.player-obs-page { overflow: hidden; }
+.player-obs-page .player-menu-wrap { display: none; }
+
+@media (max-width: 1100px) {
+  .admin-page { grid-template-columns: 1fr; }
+  .admin-sidebar { position: relative; height: auto; }
+  .host-controls { grid-template-columns: 1fr; }
+  .host-preview .show-layout { transform: scale(calc((100vw - 36px) / 1920)); }
+}
+
+
+/* v2 layout fix: keep all score summaries visible and fix compact nameplates. */
+.show-layout {
+  overflow: hidden;
+}
+
+.top-row {
+  top: 24px;
+  height: 294px;
+  gap: 18px;
+}
+
+.cam-card {
+  grid-template-rows: 1fr 48px;
+  gap: 8px;
+}
+
+.nameplate {
+  grid-template-columns: 38px minmax(0, 1fr) 62px;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 14px;
+  font-size: 18px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.host .nameplate {
+  grid-template-columns: 30px minmax(0, 1fr) 0px;
+}
+
+.nameplate .name-text {
+  min-width: 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.nameplate b:not(.player-icon b) {
+  min-width: 52px;
+  padding: 5px 7px;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.player-icon {
+  width: 32px;
+  height: 32px;
+  border-width: 2px;
+}
+
+.player-icon b {
+  font-size: 15px;
+}
+
+.task-timer-panel,
+.answers-area {
+  top: 336px;
+  bottom: 24px;
+}
+
+.task-timer-panel {
+  grid-template-rows: minmax(0, 1fr) 230px;
+  gap: 12px;
+}
+
+.task-box {
+  padding: 20px;
+  border-radius: 22px;
+}
+
+.task-text {
+  font-size: 28px;
+  line-height: 1.12;
+}
+
+.mini-title {
+  font-size: 16px;
+}
+
+.timer-display {
+  border-radius: 22px;
+  padding: 12px;
+}
+
+.timer-ring {
+  width: 150px;
+  height: 150px;
+}
+
+.timer-ring::before {
+  inset: 10px;
+}
+
+.timer-ring svg {
+  width: 22px;
+  height: 22px;
+}
+
+.timer-ring span {
+  font-size: 42px;
+  margin-top: 22px;
+}
+
+.timer-label {
+  font-size: 13px;
+}
+
+.answers-area {
+  gap: 14px;
+}
+
+.answer-column {
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 7px;
+  padding: 10px;
+  border-radius: 22px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.column-head {
+  padding: 6px 8px;
+  gap: 8px;
+  border-radius: 14px;
+}
+
+.column-head .player-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.column-head b {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.column-head span {
+  font-size: 11px;
+}
+
+.answer-list {
+  gap: 4px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.answer-item, .empty-slot {
+  grid-template-columns: 25px minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 9px;
+}
+
+.answer-item p {
+  font-size: 14px;
+  line-height: 1.05;
+  -webkit-line-clamp: 2;
+}
+
+.answer-item input {
+  padding: 5px 7px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+
+.answer-index, .empty-slot span {
+  font-size: 12px;
+}
+
+.icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+
+.grade-buttons button {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+
+.status-token {
+  width: 24px;
+  height: 24px;
+}
+
+.entry-box {
+  grid-template-columns: 1fr 82px;
+  gap: 6px;
+}
+
+.entry-box input {
+  padding: 8px 9px;
+  font-size: 13px;
+}
+
+.entry-box button {
+  padding: 8px 7px;
+  font-size: 12px;
+}
+
+.score-summary {
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.score-summary span, .score-summary strong {
+  padding: 6px 4px;
+  border-radius: 9px;
+}
+
+.score-summary input {
+  width: 48px;
+  padding: 3px 5px;
+  font-size: 12px;
+}
+
+.show-layout.player .answer-item p,
+.show-layout.player-obs .answer-item p {
+  font-size: 20px;
+}
+
+.show-layout.player .column-head b,
+.show-layout.player-obs .column-head b {
+  font-size: 24px;
+}
+
+.show-layout.player .answer-column,
+.show-layout.player-obs .answer-column {
+  grid-template-rows: minmax(0, 1fr) auto auto;
+}
+
+@media (max-width: 1100px) {
+  .host-preview .show-layout {
+    transform: scale(calc((100vw - 36px) / 1920));
+  }
+}
+
+
+/* v3: remove answer header strip and use that space for taller camera frames */
+.column-head { display: none; }
+.answer-list { align-content: stretch; }
+.cam-frame { border-radius: 20px; }
+
+
+/* v4: make the host preview use the available space and keep candidate scores visible. */
+.host-main {
+  grid-template-rows: minmax(0, auto) auto;
+}
+
+.host-preview {
+  min-height: 620px;
+  max-height: calc(100vh - 250px);
+}
+
+.host-preview .show-layout {
+  transform: scale(calc((100vw - 394px) / 1920));
+}
+
+/* Override older fixed wide-screen scale that made the preview too small. */
+@media (min-width: 1520px) {
+  .host-preview .show-layout {
+    transform: scale(calc((100vw - 394px) / 1920));
+  }
+}
+
+/* In the host preview, use a little more room for the score badge. */
+.nameplate {
+  grid-template-columns: 38px minmax(0, 1fr) 70px;
+}
+
+.nameplate b:not(.player-icon b) {
+  min-width: 62px;
+  font-size: 15px;
+  padding: 5px 6px;
+}
+
+.host .nameplate {
+  grid-template-columns: 30px minmax(0, 1fr) 0px;
+}
+
+@media (max-width: 1100px) {
+  .host-preview {
+    min-height: auto;
+  }
+}
+
+
+/* v5: force candidate score badge visible and enlarge host preview slightly. */
+.host-preview {
+  min-height: 660px;
+  max-height: calc(100vh - 218px);
+}
+
+.host-preview .show-layout {
+  transform: scale(calc((100vw - 360px) / 1920));
+}
+
+@media (min-width: 1520px) {
+  .host-preview .show-layout {
+    transform: scale(calc((100vw - 360px) / 1920));
+  }
+}
+
+.nameplate {
+  position: relative;
+  grid-template-columns: 38px minmax(0, 1fr) 74px;
+  padding-right: 8px;
+}
+
+.nameplate .name-text {
+  padding: 0 6px;
+  min-width: 0;
+}
+
+.nameplate > b {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  justify-self: end;
+  min-width: 58px !important;
+  max-width: 70px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  color: #fff !important;
+  background: rgba(0,0,0,.42) !important;
+  z-index: 3;
+}
+
+.host .nameplate > b {
+  display: none !important;
+}
+
+.show-layout.host .nameplate > b,
+.show-layout.obs .nameplate > b,
+.show-layout.player .nameplate > b,
+.show-layout.player-obs .nameplate > b {
+  display: block !important;
+}
+
+.show-layout.host .host .nameplate > b,
+.show-layout.obs .host .nameplate > b,
+.show-layout.player .host .nameplate > b,
+.show-layout.player-obs .host .nameplate > b {
+  display: none !important;
+}
+
+/* Prevent the candidate name from pushing the score out of view. */
+.cam-card:not(.host) .name-text {
+  max-width: calc(100% - 4px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* v6: dedicated candidate score badge for the HOST preview and all show views. */
+.cam-card:not(.host) .nameplate {
+  grid-template-columns: 38px minmax(0, 1fr) 76px !important;
+}
+
+.score-badge {
+  display: inline-grid !important;
+  place-items: center;
+  justify-self: end;
+  align-self: center;
+  min-width: 64px !important;
+  max-width: 74px;
+  height: 30px;
+  padding: 0 8px !important;
+  border-radius: 10px;
+  background: rgba(0,0,0,.52) !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  font-weight: 950 !important;
+  white-space: nowrap;
+  opacity: 1 !important;
+  visibility: visible !important;
+  overflow: visible !important;
+  z-index: 10;
+}
+
+.host .score-badge {
+  display: none !important;
+}
+
+/* Make the score readable even inside the scaled host workbench preview. */
+.host-preview .score-badge {
+  font-size: 16px !important;
+  min-width: 68px !important;
+}
+
+.host-preview .cam-card:not(.host) .nameplate {
+  padding-right: 8px !important;
+}
+
+
+/* v7: larger, bolder answer text for better readability */
+.answer-item p {
+  font-size: 16px !important;
+  line-height: 1.08 !important;
+  font-weight: 950 !important;
+}
+.answer-index, .empty-slot span {
+  font-size: 13px !important;
+  font-weight: 950 !important;
+}
+.show-layout.player .answer-item p,
+.show-layout.player-obs .answer-item p {
+  font-size: 22px !important;
+  font-weight: 950 !important;
+}
+.show-layout.host .answer-item p,
+.show-layout.obs .answer-item p {
+  font-size: 16px !important;
+  font-weight: 950 !important;
+}
+
+
+/* v8: center score badge and add visible point-award animation. */
+.nameplate {
+  overflow: visible !important;
+}
+
+.score-badge {
+  display: grid !important;
+  place-items: center !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+}
+
+.cam-card.score-hit .nameplate {
+  animation: scorePlateGlow 1.25s ease-out;
+  border-color: rgba(250, 204, 21, .9);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, .18), 0 0 32px rgba(250, 204, 21, .28);
+}
+
+.cam-card.score-hit .score-badge {
+  animation: scoreBadgePop 1.15s ease-out;
+  background: rgba(250, 204, 21, .25) !important;
+  color: #fef9c3 !important;
+  box-shadow: 0 0 22px rgba(250, 204, 21, .42);
+}
+
+.score-pop {
+  position: absolute;
+  right: 12px;
+  top: -30px;
+  z-index: 30;
+  min-width: 58px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #facc15, #f97316);
+  color: #111827;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 950;
+  font-style: normal;
+  text-align: center;
+  box-shadow: 0 16px 34px rgba(0,0,0,.42), 0 0 24px rgba(250,204,21,.45);
+  animation: scorePopFloat 1.65s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes scorePlateGlow {
+  0% { transform: scale(1); filter: brightness(1); }
+  16% { transform: scale(1.035); filter: brightness(1.55); }
+  45% { transform: scale(1.015); filter: brightness(1.22); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes scoreBadgePop {
+  0% { transform: scale(.8); }
+  20% { transform: scale(1.22); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes scorePopFloat {
+  0% { transform: translateY(10px) scale(.6); opacity: 0; }
+  12% { transform: translateY(0) scale(1.12); opacity: 1; }
+  62% { transform: translateY(-20px) scale(1); opacity: 1; }
+  100% { transform: translateY(-42px) scale(.92); opacity: 0; }
+}
+
+
+/* v9: fix score badge centering and make glow non-sticky. */
+.score-badge {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 64px !important;
+  min-width: 64px !important;
+  max-width: 64px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 32px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  font-size: 16px !important;
+  font-weight: 950 !important;
+  border-radius: 11px !important;
+  background: rgba(0,0,0,.52) !important;
+  color: #fff !important;
+}
+
+.host-preview .score-badge {
+  width: 64px !important;
+  min-width: 64px !important;
+  max-width: 64px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 16px !important;
+}
+
+.cam-card:not(.host) .nameplate {
+  grid-template-columns: 38px minmax(0, 1fr) 70px !important;
+}
+
+/* Remove permanent glow properties from the score-hit state. Glow now only exists during animation. */
+.cam-card.score-hit .nameplate {
+  border-color: rgba(255,255,255,.14) !important;
+  box-shadow: none !important;
+  animation: scorePlateGlowClean 1.35s ease-out !important;
+}
+
+.cam-card.score-hit .score-badge {
+  animation: scoreBadgePopClean 1.15s ease-out !important;
+  background: rgba(0,0,0,.52) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+@keyframes scorePlateGlowClean {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+    border-color: rgba(255,255,255,.14);
+    box-shadow: none;
+  }
+  14% {
+    transform: scale(1.035);
+    filter: brightness(1.45);
+    border-color: rgba(250,204,21,.95);
+    box-shadow: 0 0 0 3px rgba(250,204,21,.20), 0 0 32px rgba(250,204,21,.35);
+  }
+  48% {
+    transform: scale(1.012);
+    filter: brightness(1.12);
+    border-color: rgba(250,204,21,.42);
+    box-shadow: 0 0 16px rgba(250,204,21,.18);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+    border-color: rgba(255,255,255,.14);
+    box-shadow: none;
+  }
+}
+
+@keyframes scoreBadgePopClean {
+  0% {
+    transform: scale(.86);
+    background: rgba(0,0,0,.52);
+    box-shadow: none;
+  }
+  20% {
+    transform: scale(1.22);
+    background: rgba(250,204,21,.28);
+    box-shadow: 0 0 24px rgba(250,204,21,.45);
+  }
+  55% {
+    transform: scale(1.05);
+    background: rgba(250,204,21,.16);
+    box-shadow: 0 0 12px rgba(250,204,21,.20);
+  }
+  100% {
+    transform: scale(1);
+    background: rgba(0,0,0,.52);
+    box-shadow: none;
+  }
+}
+
+
+/* v10: participant view fits into the visible browser area and reveal-all shows all candidates. */
+.player-page {
+  overflow: hidden !important;
+  display: grid;
+  place-items: start center;
+  background: #03040a;
+}
+
+.player-page .show-layout {
+  transform-origin: top center !important;
+}
+
+.player-res-fullhd .show-layout {
+  transform: scale(min(calc(100vw / 1920), calc(100vh / 1080))) !important;
+}
+
+.player-res-4k .show-layout {
+  width: 3840px;
+  height: 2160px;
+  transform: scale(min(calc(100vw / 3840), calc(100vh / 2160))) !important;
+}
+
+.show-layout.player.revealed-all .answers-area,
+.show-layout.player-obs.revealed-all .answers-area {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+
+.show-layout.player.revealed-all .answer-item p,
+.show-layout.player-obs.revealed-all .answer-item p {
+  font-size: 16px !important;
+  line-height: 1.08 !important;
+}
+
+.show-layout.player.revealed-all .answer-column,
+.show-layout.player-obs.revealed-all .answer-column {
+  grid-template-rows: minmax(0, 1fr) auto auto !important;
+}
+
+.show-layout.player.revealed-all .score-summary,
+.show-layout.player-obs.revealed-all .score-summary {
+  font-size: 12px !important;
+}
+
+.player-menu-wrap {
+  right: 18px;
+  top: 330px;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+
+/* v13: undo broken centered scaling; fit participant scene from top-left. */
+body:has(.player-page),
+html:has(.player-page) {
+  overflow: hidden !important;
+}
+
+.player-page {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  display: block !important;
+  background: #03040a !important;
+}
+
+.player-page .show-layout {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform-origin: top left !important;
+}
+
+/* Fit to the actual visible viewport. This avoids scrollbars and keeps the full 16:9 scene visible. */
+.player-res-fullhd .show-layout {
+  width: 1920px !important;
+  height: 1080px !important;
+  transform: scale(min(calc(100vw / 1920), calc(100vh / 1080))) !important;
+}
+
+.player-res-4k .show-layout {
+  width: 3840px !important;
+  height: 2160px !important;
+  transform: scale(min(calc(100vw / 3840), calc(100vh / 2160))) !important;
+}
+
+/* Make the settings menu stay in the visible viewport instead of inside the scaled stage. */
+.player-menu-wrap {
+  position: fixed !important;
+  right: 18px !important;
+  top: 38% !important;
+  z-index: 120 !important;
+}
+
+/* OBS participant pages should also be full-frame without browser scroll. */
+.player-obs-page {
+  overflow: hidden !important;
+}
+
+
+/* v14: robust player fit using JS-calculated viewport scale, like the first tool. */
+html:has(.player-page),
+body:has(.player-page) {
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+}
+
+.player-page {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  background: #03040a !important;
+  display: block !important;
+}
+
+.player-page .show-layout {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform-origin: top left !important;
+  transform: scale(var(--stage-scale, 1)) !important;
+}
+
+.player-res-fullhd .show-layout {
+  width: 1920px !important;
+  height: 1080px !important;
+}
+
+.player-res-4k .show-layout {
+  width: 3840px !important;
+  height: 2160px !important;
+}
+
+.player-menu-wrap {
+  position: fixed !important;
+  right: 18px !important;
+  top: 38% !important;
+  z-index: 120 !important;
+}
+
+
+/* v15: host view modes, full-screen workbench and compact controls. */
+.host-preview .show-layout {
+  width: 1920px !important;
+  height: 1080px !important;
+  transform-origin: top left !important;
+  transform: scale(var(--preview-scale, .5)) !important;
+}
+
+.host-res-4k .host-preview .show-layout {
+  width: 3840px !important;
+  height: 2160px !important;
+}
+
+/* Host 4K mode: put controls next to the preview instead of wasting the huge empty area. */
+.admin-page.host-res-4k {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+.host-res-4k .admin-sidebar {
+  top: 12px;
+  height: calc(100vh - 24px);
+  padding: 14px;
+  gap: 9px;
+}
+
+.host-res-4k .admin-sidebar h1 {
+  font-size: 24px;
+}
+
+.host-res-4k .person-editor {
+  padding: 9px;
+  gap: 6px;
+}
+
+.host-res-4k .person-editor input {
+  padding: 8px 9px;
+  font-size: 13px;
+}
+
+.host-res-4k .image-input button,
+.host-res-4k .admin-sidebar > button {
+  min-height: 34px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.host-res-4k .host-main {
+  height: calc(100vh - 24px);
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 470px;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.host-res-4k .host-preview {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.host-res-4k .host-controls {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, .9fr) minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.host-res-4k .control-card {
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  gap: 8px;
+}
+
+.host-res-4k .control-card h2 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.host-res-4k .control-card input,
+.host-res-4k .control-card textarea {
+  padding: 9px 10px;
+  font-size: 14px;
+}
+
+.host-res-4k .control-card textarea {
+  min-height: 80px;
+}
+
+.host-res-4k .round-list {
+  max-height: none;
+}
+
+.host-res-4k .round-row {
+  padding: 8px;
+  gap: 4px;
+}
+
+.host-res-4k .control-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.host-res-4k .control-grid button {
+  min-height: 44px;
+  padding: 9px 10px;
+}
+
+/* FullHD host mode: still use more of the available width. */
+.admin-page.host-res-fullhd .host-preview {
+  min-height: 660px;
+  max-height: calc(100vh - 218px);
+}
+
+@media (min-width: 1520px) {
+  .admin-page.host-res-fullhd .host-preview .show-layout {
+    transform: scale(var(--preview-scale, .6)) !important;
+  }
+}
+
+/* Tiny visual feedback when grading buttons are clicked. */
+.grade-buttons button.active.correct {
+  box-shadow: 0 0 18px rgba(34,197,94,.45);
+}
+.grade-buttons button.active.wrong {
+  box-shadow: 0 0 18px rgba(239,68,68,.45);
+}
+
+
+/* v16: usable 4K host workbench. Keep preview as 1920 stage, collapse setup, and use tabs. */
+.host-res-4k .host-preview .show-layout {
+  width: 1920px !important;
+  height: 1080px !important;
+}
+
+.admin-page.host-res-4k {
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+.host-res-4k .admin-sidebar {
+  height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 12px;
+}
+
+.host-res-4k .admin-sidebar h1 {
+  font-size: 22px;
+}
+
+.host-res-4k .code-box {
+  padding: 9px 11px;
+}
+
+.host-res-4k .code-box b {
+  font-size: 24px;
+}
+
+.section-toggle {
+  width: 100%;
+  min-height: 42px;
+  justify-content: center;
+  background: rgba(255,255,255,.08);
+}
+
+.people-section.closed {
+  gap: 0;
+}
+
+.people-editor-list {
+  display: grid;
+  gap: 8px;
+}
+
+.host-res-4k .person-editor {
+  padding: 8px;
+}
+
+.host-res-4k .person-editor input {
+  padding: 7px 8px;
+}
+
+.host-res-4k .host-main {
+  height: calc(100vh - 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.host-res-4k .host-preview {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.host-res-4k .host-controls {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.round-tabs-card {
+  min-height: 0;
+  overflow: hidden !important;
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.round-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.round-tabs button {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.round-tabs button.active {
+  background: linear-gradient(135deg, var(--red), #7f1d1d);
+  border-color: rgba(255,255,255,.18);
+}
+
+.round-tab-content {
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  gap: 9px;
+  align-content: start;
+}
+
+.host-res-4k .round-list {
+  max-height: none;
+  min-height: 0;
+}
+
+.host-res-4k .round-row {
+  padding: 8px;
+}
+
+.host-res-4k .live-card {
+  overflow: visible !important;
+}
+
+.host-res-4k .live-card h2 {
+  display: none;
+}
+
+.host-res-4k .control-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.host-res-4k .control-grid button {
+  min-height: 42px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+/* Bigger preview content on 4K: enough room for readable tables/cams. */
+.host-res-4k .host-preview {
+  border-radius: 22px;
+}
+
+/* Slightly more compact left setup so it can stay available without stealing the whole screen. */
+.host-res-4k .admin-sidebar > button {
+  min-height: 38px;
+  font-size: 12px;
+}
+
+/* FullHD host still keeps the old multi-card arrangement mostly intact, but tab card is fine there too. */
+.admin-page.host-res-fullhd .host-controls {
+  grid-template-columns: 1fr 1fr;
+}
+
+.admin-page.host-res-fullhd .round-tabs-card {
+  min-height: 210px;
+}
+
+.admin-page.host-res-fullhd .live-card {
+  min-height: 210px;
+}
+
+
+/* v17: stateful button feedback and sound settings. */
+button.state-on {
+  background: linear-gradient(135deg, #16a34a, #14532d) !important;
+  border-color: rgba(134, 239, 172, .55) !important;
+  color: #ecfdf5 !important;
+  box-shadow: 0 0 0 2px rgba(34,197,94,.14), 0 0 20px rgba(34,197,94,.20);
+}
+
+button.state-on::after {
+  content: ' ✓';
+  font-weight: 950;
+}
+
+.sound-settings-card {
+  display: grid;
+  gap: 9px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.range-row {
+  display: grid;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.range-row span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.range-row span b {
+  color: var(--gold);
+}
+
+.range-row input[type="range"] {
+  padding: 0;
+  accent-color: var(--red);
+}
+
+.sound-toggle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.sound-toggle-grid label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sound-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.sound-buttons button {
+  min-height: 32px;
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+/* Test button should not dominate the live controls. */
+.control-grid button:not(.primary) {
+  background: rgba(255,255,255,.085);
+}
+
+/* In 4K host mode the additional test button should still keep everything on one page. */
+.host-res-4k .control-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.host-res-4k .control-grid button {
+  min-height: 40px;
+}
